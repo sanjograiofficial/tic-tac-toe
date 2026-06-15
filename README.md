@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Tic Tac Toe (React + TypeScript)
+A simple but fully functional Tic-Tac-Toe game built using **React + TypeScript**.  
+Includes game history (time travel), winner detection, and UI highlights for winning moves.
+---
+##  Features
+-  Classic 3x3 Tic-Tac-Toe gameplay
+-  Move history (time travel feature)
+-  Winner detection logic
+-  Highlight winning row/column/diagonal
+-  Built with React functional components
+-  Fully typed with TypeScript
+---
+## Tech Stack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- React
+- TypeScript
+- CSS (for styling grid)
+- Vite
+---
 
-Currently, two official plugins are available:
+## How the Game Works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- The board is a 3x3 grid stored as a **single array of 9 values**
+- Players alternate between **X and O**
+- After each move, the state is saved into `history`
+- Players can jump back to any previous move
+- The game checks for a winner after every move
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Winner Logic
 
-## Expanding the ESLint configuration
+The game checks all possible winning combinations:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Rows
+- Columns
+- Diagonals
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+If a match is found:
+- The winner is returned
+- The winning line is highlighted in the UI
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/your-username/tic-tac-toe.git
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Install dependencies
+```bash
+npm install
 ```
+### 3. Run the App
+```bash
+npm run dev
+```
+---
