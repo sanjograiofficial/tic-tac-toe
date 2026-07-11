@@ -34,7 +34,7 @@ export default function Board({
   const winner = calculateWinner(squares);
   let status;
   if (winner) {
-    status = "Winner: " + winner;
+    status = "Winner: " + winner.winner;
   } else if (moves.length == 10) {
     status = `Draw`;
   } else {
